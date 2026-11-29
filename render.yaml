@@ -9,9 +9,8 @@ services:
       python -c "from vector_store import _get_model; _get_model()"
     startCommand: >-
       uvicorn api:app --host 0.0.0.0 --port $PORT --workers 1
-      --limit-concurrency 64 --timeout-graceful-shutdown 240
+      --limit-concurrency 64 --timeout-graceful-shutdown 25
     healthCheckPath: /health
-    maxShutdownDelaySeconds: 300
     envVars:
       - key: GROQ_API_KEY
         sync: false
