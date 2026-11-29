@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: socialrag-api
+    runtime: python
+    # Free supports demos and sleeps when idle. Select a paid plan for always-on production.
+    plan: free
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python -c "from vector_store import _get_model; _get_model()"
+    startCommand: >-
+      uvicorn api:app --host 0.0.0.0 --port $PORT --workers 1
+      --limit-concurrency 64 --timeout-graceful-shutdown 240
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 300
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: QDRANT_COLLECTION
+        value: social
+      - key: SOCIALRAG_FORCE_REINDEX
+        value: "false"
+      - key: SOCIALRAG_MIN_RELEVANCE_SCORE
+        value: "0.37"
+      - key: SOCIALRAG_MAX_QUESTION_LENGTH
+        value: "2000"
+      - key: SOCIALRAG_LOG_LEVEL
+        value: INFO
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: FASTEMBED_CACHE_PATH
+        value: /opt/render/project/src/.cache/fastembed
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
