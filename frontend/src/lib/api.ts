@@ -4,7 +4,7 @@ export function normalizeApiBase(value?: string): string {
   return (value?.trim() || 'http://localhost:8000').replace(/\/+$/, '');
 }
 
-export const API_BASE = normalizeApiBase(import.meta.env.VITE_API_BASE_URL);
+export const API_BASE = normalizeApiBase(import.meta.env.API_BASE_URL);
 export const READ_TIMEOUT_MS = 60_000;
 export const CHAT_TIMEOUT_MS = 180_000;
 
